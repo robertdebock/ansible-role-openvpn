@@ -8,6 +8,14 @@
       - openvpn_role in [ "client", "server" ]
     quiet: true
 
+- name: assert | Test openvpn_template_folder
+  ansible.builtin.assert:
+    that:
+      - openvpn_template_folder is defined
+      - openvpn_template_folder is string
+      - openvpn_template_folder | length > 0
+    quiet: true
+
 - name: assert | Test openvpn_client_server
   ansible.builtin.assert:
     that:

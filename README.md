@@ -23,6 +23,7 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
         name: robertdebock.openvpn
       vars:
         openvpn_role: "server"
+        openvpn_template_folder: custom
 
     - name: Copy certificates and keys from the server to the client
       ansible.builtin.copy:
@@ -41,6 +42,7 @@ This example is taken from [`molecule/default/converge.yml`](https://github.com/
         name: robertdebock.openvpn
       vars:
         openvpn_role: "client"
+        openvpn_template_folder: custom
         openvpn_client_server: "127.0.0.1"
 ```
 
@@ -72,6 +74,10 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 # Use `server` or `client` for `openvpn_role`.
 
 openvpn_role: server
+
+# A folder (relative to a `templates` directory of the role or your playbook) to find `server.conf.j2` and `client.conf.j2`.
+# Use this to replace the default templates by your own.
+openvpn_template_folder: .
 
 # If you are configuring a client, setup these variables:
 # openvpn_role: client

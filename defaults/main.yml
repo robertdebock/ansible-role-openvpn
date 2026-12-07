@@ -6,6 +6,8 @@
 
 openvpn_role: server
 
+# A folder (relative to a `templates` directory of the role or your playbook) to find `server.conf.j2` and `client.conf.j2`.
+# Use this to replace the default templates by your own.
 openvpn_template_folder: .
 
 # If you are configuring a client, setup these variables:

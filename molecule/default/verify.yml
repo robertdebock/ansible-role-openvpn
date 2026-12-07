@@ -32,6 +32,29 @@
           - 1194 in ansible_facts.udp_listen | map(attribute='port')
         quiet: true
 
+    - name: Find the configuration files
+      ansible.builtin.find:
+        paths: /etc/openvpn
+        patterns:
+          - server.conf
+          - client.conf
+        recurse: true
+      register: openvpn_verify_conf
+
+    - name: Test that the custom templates are used
+      ansible.builtin.command:
+        cmd: "grep -q 'custom template used by the molecule test' {{ item.path }}"
+      loop: "{{ openvpn_verify_conf.files }}"
+      loop_control:
+        label: "{{ item.path }}"
+      changed_when: false
+
+    - name: Test that a server and a client configuration exist
+      ansible.builtin.assert:
+        that:
+          - openvpn_verify_conf.files | length == 2
+        quiet: true
+
   handlers:
     - name: Uninstall requirements
       ansible.builtin.package:
