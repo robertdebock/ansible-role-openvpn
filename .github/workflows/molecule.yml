@@ -39,9 +39,9 @@ jobs:
           - image: "enterpriselinux"
             tag: "9"
           - image: "debian"
-            tag: "latest"
+            tag: "13"
           - image: "debian"
-            tag: "bookworm"
+            tag: "12"
     steps:
       - name: checkout
         uses: actions/checkout@v5

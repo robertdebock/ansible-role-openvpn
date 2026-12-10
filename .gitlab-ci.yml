@@ -27,9 +27,9 @@ molecule:
       - image: "enterpriselinux"
         tag: "9"
       - image: "debian"
-        tag: "latest"
+        tag: "13"
       - image: "debian"
-        tag: "bookworm"
+        tag: "12"
 
 galaxy:
   image: python:3.13
